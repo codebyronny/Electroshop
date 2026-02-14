@@ -1,0 +1,453 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes" />
+  <meta name="description" content="ElectroShop - India's leading online electronics store. Shop mobiles, laptops, gaming consoles, cameras & more with best prices and fast delivery.">
+  <meta name="keywords" content="electronics, mobiles, laptops, gaming, cameras, online shopping, India">
+  <meta name="theme-color" content="#38bf83">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="format-detection" content="telephone=no">
+  <title>ElectroShop - Best Online Electronics Store in India | Mobiles, Laptops & More</title>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+  <!-- Top Banner -->
+  <div class="top-banner">
+    <div class="banner-content">
+      <span>🎉 Grand Sale! Up to 50% OFF on Electronics | Free Shipping on orders above ₹999</span>
+    </div>
+  </div>
+
+  <nav>
+    <div class="nav-container">
+      <div class="nav-left">
+        <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Toggle menu">
+          <i class="fas fa-bars"></i>
+        </button>
+        <div class="brand" aria-label="ElectroShop">
+          <span class="bolt">⚡</span>
+          <span>ElectroShop</span>
+        </div>
+      </div>
+
+      <div class="nav-search">
+        <input type="text" id="navSearchInput" placeholder="Search for products, brands and more..." aria-label="Search products">
+        <button onclick="searchFromNav()" aria-label="Search">
+          <i class="fas fa-search"></i>
+        </button>
+      </div>
+
+      <ul class="nav-links" id="navLinks">
+        <li><a href="#"><i class="fas fa-home"></i> Home</a></li>
+        <li><a href="#products"><i class="fas fa-shopping-bag"></i> Products</a></li>
+        <li class="dropdown">
+          <a href="#" class="dropdown-toggle"><i class="fas fa-th-large"></i> Categories <i class="fas fa-chevron-down"></i></a>
+          <div class="dropdown-menu" id="categoryDropdown"></div>
+        </li>
+        <li><button id="aboutBtn" aria-haspopup="dialog" aria-controls="aboutModal"><i class="fas fa-info-circle"></i> About</button></li>
+      </ul>
+
+      <div class="nav-right">
+        <button class="theme-toggle" id="themeToggle" title="Toggle Dark/Light Mode" aria-label="Toggle theme">
+          <div class="theme-toggle-slider">
+            <i class="fas fa-sun"></i>
+          </div>
+        </button>
+        <button class="nav-icon-btn" id="wishlistBtn" title="Wishlist">
+          <i class="far fa-heart"></i>
+          <span class="badge" id="navWishlistCount">0</span>
+        </button>
+        <button class="nav-icon-btn" id="cartBtn" aria-haspopup="dialog" aria-controls="cartModal" title="Cart">
+          <i class="fas fa-shopping-cart"></i>
+          <span class="badge" id="cartCount">0</span>
+        </button>
+        <button class="nav-icon-btn" id="userBtn" title="Account">
+          <i class="fas fa-user"></i>
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Mobile Menu Overlay -->
+  <div class="mobile-menu-overlay" id="mobileMenuOverlay"></div>
+
+  <!-- Mobile Search (Hidden by default, shown on mobile) -->
+  <div class="mobile-search" style="display: none;" id="mobileSearch">
+    <input type="text" id="mobileSearchInput" placeholder="Search products..." onkeypress="if(event.key==='Enter')searchFromMobile()">
+  </div>
+
+  <header>
+    <div class="header-content">
+      <div class="header-text">
+        <h1>Welcome to ElectroShop</h1>
+        <p>India's Most Trusted Electronics Store</p>
+        <p class="header-subtitle">Shop from 1000+ products with best prices, genuine warranty & fast delivery</p>
+        <div class="header-features">
+          <div class="feature-item">
+            <i class="fas fa-shipping-fast"></i>
+            <span>Free Delivery</span>
+          </div>
+          <div class="feature-item">
+            <i class="fas fa-shield-alt"></i>
+            <span>Secure Payment</span>
+          </div>
+          <div class="feature-item">
+            <i class="fas fa-undo"></i>
+            <span>7 Days Return</span>
+          </div>
+          <div class="feature-item">
+            <i class="fas fa-headset"></i>
+            <span>24/7 Support</span>
+          </div>
+        </div>
+        <button class="cta-btn" onclick="document.getElementById('products').scrollIntoView({behavior:'smooth'})">
+          <span>Shop Now</span>
+          <i class="fas fa-arrow-right"></i>
+        </button>
+      </div>
+      <div class="header-image">
+        <img src="https://images.unsplash.com/photo-1468495244123-6c6c332eeece?w=600&h=600&fit=crop" alt="Electronics" loading="lazy">
+      </div>
+    </div>
+    <div class="offer-banner-container">
+      <div class="offer-banner">
+        <i class="fas fa-gift"></i> Festival Offer: Flat 15% off on all Smartwatches! Use code: <strong>FEST15</strong>
+      </div>
+    </div>
+  </header>
+
+  <div class="carousel" id="carousel" aria-hidden="false" role="region" aria-label="Featured products">
+    <div class="carousel-controls" aria-hidden="true">
+      <button aria-label="Previous product" onclick="slideCarousel(-1)">&lt;</button>
+      <button aria-label="Next product" onclick="slideCarousel(1)">&gt;</button>
+    </div>
+    <div id="carouselProduct" class="carousel-product"></div>
+  </div>
+
+  <!-- Quick Stats -->
+  <div class="quick-stats">
+    <div class="stat-item">
+      <i class="fas fa-box"></i>
+      <div>
+        <strong>1000+</strong>
+        <span>Products</span>
+      </div>
+    </div>
+    <div class="stat-item">
+      <i class="fas fa-users"></i>
+      <div>
+        <strong>50K+</strong>
+        <span>Happy Customers</span>
+      </div>
+    </div>
+    <div class="stat-item">
+      <i class="fas fa-star"></i>
+      <div>
+        <strong>4.8/5</strong>
+        <span>Rating</span>
+      </div>
+    </div>
+    <div class="stat-item">
+      <i class="fas fa-truck"></i>
+      <div>
+        <strong>24-48hrs</strong>
+        <span>Fast Delivery</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="category-bar" id="categoryBar" role="navigation" aria-label="Product categories"></div>
+
+  <div class="filters-container">
+    <div class="filters-header">
+      <h3><i class="fas fa-filter"></i> Filters & Sort</h3>
+      <button class="clear-filters" onclick="clearFilters()">Clear All</button>
+    </div>
+    <div class="filters-bar" aria-hidden="false">
+      <div class="filter-group">
+        <label for="priceRange"><i class="fas fa-rupee-sign"></i> Max Price: ₹<span id="priceRangeVal">500000</span></label>
+        <input id="priceRange" type="range" min="1000" max="500000" step="1000" value="500000"
+          onchange="filterByPrice(this.value)" aria-label="Price range">
+      </div>
+      <div class="filter-group">
+        <label for="sortSelect"><i class="fas fa-sort"></i> Sort By</label>
+        <select id="sortSelect" onchange="sortProducts(this.value)" aria-label="Sort products">
+          <option value="relevance">Relevance</option>
+          <option value="lowhigh">Price: Low to High</option>
+          <option value="highlow">Price: High to Low</option>
+          <option value="rating">Customer Rating</option>
+          <option value="newest">Newest First</option>
+        </select>
+      </div>
+      <div class="filter-group">
+        <label for="ratingFilter"><i class="fas fa-star"></i> Min Rating</label>
+        <select id="ratingFilter" onchange="filterByRating(this.value)">
+          <option value="0">All Ratings</option>
+          <option value="4">4★ & above</option>
+          <option value="3">3★ & above</option>
+        </select>
+      </div>
+      <div class="search-bar-inline">
+        <input id="searchInput" type="text" placeholder="Search products..." aria-label="Search products" onkeypress="if(event.key==='Enter')searchProducts()">
+        <button onclick="searchProducts()" aria-label="Search">
+          <i class="fas fa-search"></i>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <section id="products" aria-labelledby="products-heading">
+    <div class="section-header">
+      <h2 id="products-heading">All Products</h2>
+      <div class="view-toggle">
+        <button class="view-btn active" data-view="grid" title="Grid View">
+          <i class="fas fa-th"></i>
+        </button>
+        <button class="view-btn" data-view="list" title="List View">
+          <i class="fas fa-list"></i>
+        </button>
+      </div>
+    </div>
+    <div class="product-grid" id="productGrid" role="list"></div>
+    <div class="loading-spinner" id="loadingSpinner" style="display:none;">
+      <i class="fas fa-spinner fa-spin"></i>
+      <p>Loading products...</p>
+    </div>
+  </section>
+
+  <section id="faq" class="faq-section">
+    <h2>Frequently Asked Questions</h2>
+
+    <div class="faq-item">
+      <button class="faq-question">
+        What is ElectroShop?
+        <span class="faq-icon">+</span>
+      </button>
+      <div class="faq-answer">
+        <p>ElectroShop is your one-stop online store for gadgets, mobiles, and electronics accessories. We deliver
+          top-quality tech at the best prices!</p>
+      </div>
+    </div>
+
+    <div class="faq-item">
+      <button class="faq-question">
+        How do I order?
+        <span class="faq-icon">+</span>
+      </button>
+      <div class="faq-answer">
+        <p>Browse your favorite items, add them to your cart, and proceed to checkout in just a few clicks!</p>
+      </div>
+    </div>
+
+    <div class="faq-item">
+      <button class="faq-question">
+        What payment methods do you accept?
+        <span class="faq-icon">+</span>
+      </button>
+      <div class="faq-answer">
+        <p>We accept Credit/Debit Cards, UPI, Net Banking, and popular wallets for a smooth and secure checkout
+          experience.</p>
+      </div>
+    </div>
+
+    <div class="faq-item">
+      <button class="faq-question">
+        Can I track my order?
+        <span class="faq-icon">+</span>
+      </button>
+      <div class="faq-answer">
+        <p>Yes! Once your order is shipped, you’ll receive a tracking link to monitor delivery progress in real time.
+        </p>
+      </div>
+    </div>
+
+    <div class="faq-item">
+      <button class="faq-question">
+        What is your return policy?
+        <span class="faq-icon">+</span>
+      </button>
+      <div class="faq-answer">
+        <p>You can request a return or replacement within 7 days of delivery for eligible products.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Customer Reviews Section -->
+  <section id="customer-reviews" class="reviews-section">
+    <h2><i class="fas fa-star"></i> Customer Reviews</h2>
+    <p class="reviews-subtitle">See what our customers are saying about their purchases</p>
+    <div id="allReviewsContainer" class="all-reviews-container"></div>
+    <div id="showMoreReviewsBtn" style="display: none; text-align: center; margin-top: 24px;"></div>
+  </section>
+
+  <div id="aboutModal" class="modal" role="dialog" aria-modal="true" aria-labelledby="aboutTitle">
+    <div class="modal-content about-section" role="document">
+      <button class="close" onclick="closeModal('aboutModal')" aria-label="Close">&times;</button>
+      <h2 id="aboutTitle">About ElectroShop</h2>
+      <p>
+        <b>ElectroShop</b> is dedicated to providing top electronics at unbeatable prices.
+        From powerful smartphones and laptops to the trendiest gadgets, we offer a premium catalog curated with
+        care.<br><br>
+        Founded by passionate techies in 2025, we believe in honest pricing, fast delivery, and real support.
+      </p>
+      <p>
+        <b>Contact:</b> <a href="mailto:support@electroshop.com">support@electroshop.com</a><br>
+        <b>Phone:</b> +91-800-111-2222<br>
+      </p>
+    </div>
+  </div>
+
+  <div id="productModal" class="modal" role="dialog" aria-modal="true" aria-labelledby="productTitle">
+    <div class="modal-content" role="document">
+      <button class="close" onclick="closeModal('productModal')" aria-label="Close">&times;</button>
+      <div id="modalDetails"></div>
+    </div>
+  </div>
+
+  <div id="cartModal" class="modal" role="dialog" aria-modal="true" aria-labelledby="cartTitle">
+    <div class="modal-content" role="document">
+      <button class="close" onclick="closeModal('cartModal')" aria-label="Close">&times;</button>
+      <h2 id="cartTitle">Your Cart</h2>
+      <div id="cartItems" aria-live="polite"></div>
+      <div id="cartTotal"></div>
+      <div style="margin-top:12px;">
+        <button id="checkoutBtn" class="shopbtn" onclick="checkout()" style="display:none;">Checkout</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Wishlist Modal -->
+  <div id="wishlistModal" class="modal" role="dialog" aria-modal="true" aria-labelledby="wishlistTitle">
+    <div class="modal-content" role="document">
+      <button class="close" onclick="closeModal('wishlistModal')" aria-label="Close">&times;</button>
+      <h2 id="wishlistTitle"><i class="far fa-heart"></i> My Wishlist</h2>
+      <div id="wishlistItems" aria-live="polite"></div>
+    </div>
+  </div>
+
+  <!-- User Account Modal -->
+  <div id="userModal" class="modal" role="dialog" aria-modal="true" aria-labelledby="userTitle">
+    <div class="modal-content user-modal" role="document">
+      <button class="close" onclick="closeModal('userModal')" aria-label="Close">&times;</button>
+      <h2 id="userTitle"><i class="fas fa-user-circle"></i> My Account</h2>
+      <div class="user-menu">
+        <button class="user-menu-item"><i class="fas fa-user"></i> Profile</button>
+        <button class="user-menu-item"><i class="fas fa-box"></i> My Orders</button>
+        <button class="user-menu-item"><i class="far fa-heart"></i> Wishlist</button>
+        <button class="user-menu-item"><i class="fas fa-bell"></i> Notifications</button>
+        <button class="user-menu-item"><i class="fas fa-cog"></i> Settings</button>
+        <button class="user-menu-item logout"><i class="fas fa-sign-out-alt"></i> Logout</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Review Modal -->
+  <div id="reviewModal" class="modal" role="dialog" aria-modal="true" aria-labelledby="reviewTitle">
+    <div class="modal-content review-modal" role="document">
+      <button class="close" onclick="closeModal('reviewModal')" aria-label="Close">&times;</button>
+      <h2 id="reviewTitle"><i class="fas fa-star"></i> Rate Your Purchase</h2>
+      <p style="color: var(--text-secondary); margin-bottom: 24px;">Help other customers by sharing your experience!</p>
+      <div id="reviewProducts"></div>
+      <div style="margin-top: 20px; text-align: center;">
+        <button class="shopbtn" onclick="submitReviews()" style="padding: 12px 32px;">
+          <span><i class="fas fa-paper-plane"></i> Submit Reviews</span>
+        </button>
+        <button class="shopbtn secondary" onclick="closeModal('reviewModal')" style="padding: 12px 32px; margin-left: 12px;">
+          <span>Skip for Now</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Newsletter Section -->
+  <div class="newsletter-section">
+    <div class="newsletter-content">
+      <div class="newsletter-text">
+        <h3><i class="fas fa-envelope"></i> Subscribe to Our Newsletter</h3>
+        <p>Get exclusive deals, new arrivals & tech updates directly in your inbox!</p>
+      </div>
+      <form class="newsletter-form" onsubmit="subscribeNewsletter(event)">
+        <div class="newsletter-input-wrapper">
+          <i class="fas fa-envelope newsletter-icon"></i>
+          <input type="email" id="newsletterEmail" placeholder="Enter your Gmail address" required pattern="[a-zA-Z0-9._%+-]+@gmail\.com$" title="Please enter a valid Gmail address">
+        </div>
+        <button type="submit" class="newsletter-btn">
+          <i class="fas fa-paper-plane"></i>
+          Subscribe
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <footer>
+    <div class="footer-container">
+      <div class="footer-section">
+        <h4>About ElectroShop</h4>
+        <p>India's most trusted online electronics store offering genuine products with warranty and best prices.</p>
+        <div class="social-links">
+          <a href="#" aria-label="Facebook"><i class="fab fa-facebook"></i></a>
+          <a href="#" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+          <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+          <a href="#" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
+          <a href="#" aria-label="LinkedIn"><i class="fab fa-linkedin"></i></a>
+        </div>
+      </div>
+      <div class="footer-section">
+        <h4>Quick Links</h4>
+        <ul>
+          <li><a href="#">About Us</a></li>
+          <li><a href="#">Contact Us</a></li>
+          <li><a href="#">Track Order</a></li>
+          <li><a href="#">Bulk Orders</a></li>
+          <li><a href="#">Careers</a></li>
+        </ul>
+      </div>
+      <div class="footer-section">
+        <h4>Customer Service</h4>
+        <ul>
+          <li><a href="#">Help Center</a></li>
+          <li><a href="#">Returns & Refunds</a></li>
+          <li><a href="#">Shipping Info</a></li>
+          <li><a href="#">Warranty Policy</a></li>
+          <li><a href="#">Payment Options</a></li>
+        </ul>
+      </div>
+      <div class="footer-section">
+        <h4>Contact Info</h4>
+        <ul class="contact-info">
+          <li><i class="fas fa-phone"></i> +91-800-111-2222</li>
+          <li><i class="fas fa-envelope"></i> support@electroshop.com</li>
+          <li><i class="fas fa-map-marker-alt"></i> Mumbai, Maharashtra, India</li>
+          <li><i class="fas fa-clock"></i> Mon-Sat: 9AM-9PM</li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <div class="payment-methods">
+        <span>We Accept:</span>
+        <i class="fab fa-cc-visa"></i>
+        <i class="fab fa-cc-mastercard"></i>
+        <i class="fab fa-cc-amex"></i>
+        <i class="fab fa-google-pay"></i>
+        <i class="fab fa-cc-paypal"></i>
+      </div>
+      <div class="copyright">
+        <p>&copy; 2025 ElectroShop. All Rights Reserved. | <a href="#">Privacy Policy</a> | <a href="#">Terms & Conditions</a></p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Toast Notification Container -->
+  <div id="toastContainer" class="toast-container"></div>
+
+  <script src="script.js"></script>
+</body>
+
+</html>
